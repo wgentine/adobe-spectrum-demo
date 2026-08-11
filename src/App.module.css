@@ -1,0 +1,9 @@
+.app {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.main {
+  padding-top: 1.75rem;
+}

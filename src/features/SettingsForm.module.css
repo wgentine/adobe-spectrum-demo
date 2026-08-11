@@ -1,0 +1,66 @@
+.section {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.intro {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--spectrum-gray-900);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.description {
+  margin: 0;
+  color: var(--spectrum-gray-700);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+}
+
+.label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--spectrum-gray-800);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--spectrum-gray-400);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--spectrum-gray-900);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--spectrum-focus-ring);
+  outline-offset: 1px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.status {
+  margin: 0;
+  color: var(--spectrum-gray-700);
+  font-size: 0.875rem;
+}

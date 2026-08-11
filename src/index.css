@@ -1,0 +1,50 @@
+:root {
+  --spectrum-blue-900: #0265dc;
+  --spectrum-blue-1000: #0054b6;
+  --spectrum-blue-1100: #004491;
+  --spectrum-red-900: #d31510;
+  --spectrum-red-1000: #b40000;
+  --spectrum-red-1100: #930000;
+  --spectrum-gray-75: #fafafa;
+  --spectrum-gray-200: #e6e6e6;
+  --spectrum-gray-300: #d3d3d3;
+  --spectrum-gray-400: #b0b0b0;
+  --spectrum-gray-500: #909090;
+  --spectrum-gray-600: #6e6e6e;
+  --spectrum-gray-700: #505050;
+  --spectrum-gray-800: #323232;
+  --spectrum-gray-900: #1b1b1b;
+  --spectrum-focus-ring: #2680eb;
+  --spectrum-page-bg: #f5f5f5;
+
+  color: var(--spectrum-gray-900);
+  background-color: var(--spectrum-page-bg);
+  font-family:
+    adobe-clean,
+    'Source Sans 3',
+    'Segoe UI',
+    Roboto,
+    Ubuntu,
+    'Helvetica Neue',
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
