@@ -42,7 +42,7 @@
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--spectrum-gray-400);
   border-radius: 4px;
-  background: #fff;
+  background: var(--spectrum-static-white);
   color: var(--spectrum-gray-900);
   font: inherit;
   font-size: 0.9375rem;

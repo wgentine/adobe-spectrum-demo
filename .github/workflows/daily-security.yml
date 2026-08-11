@@ -1,0 +1,108 @@
+name: Daily Security Scan
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  dependency-audit:
+    name: dependency-audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run npm audit
+        id: audit
+        continue-on-error: true
+        run: |
+          set +e
+          npm audit --audit-level=moderate --json > audit-report.json
+          audit_exit=$?
+          set -e
+
+          if [ ! -s audit-report.json ]; then
+            echo "status=failure" >> "$GITHUB_OUTPUT"
+            echo "summary=Unable to produce npm audit report." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('audit-report.json', 'utf8'));
+          const metadata = report.metadata?.vulnerabilities ?? {};
+          const moderateOrHigher =
+            (metadata.moderate ?? 0) +
+            (metadata.high ?? 0) +
+            (metadata.critical ?? 0);
+
+          const lines = [
+            `critical: ${metadata.critical ?? 0}`,
+            `high: ${metadata.high ?? 0}`,
+            `moderate: ${metadata.moderate ?? 0}`,
+            `low: ${metadata.low ?? 0}`,
+          ];
+
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `summary=${lines.join(', ')}\n`,
+          );
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `status=${moderateOrHigher > 0 ? 'vulnerabilities' : 'clean'}\n`,
+          );
+          NODE
+
+          if [ "$audit_exit" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Notify Slack
+        if: always()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL not configured; skipping Slack notification."
+            exit 0
+          fi
+
+          status='${{ steps.audit.outputs.status }}'
+          summary='${{ steps.audit.outputs.summary }}'
+          runUrl='${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          repo='${{ github.repository }}'
+
+          if [ "$status" = "clean" ]; then
+            emoji=':white_check_mark:'
+            headline='Daily security scan: no moderate+ npm vulnerabilities'
+          elif [ "$status" = "vulnerabilities" ]; then
+            emoji=':warning:'
+            headline='Daily security scan: npm vulnerabilities detected'
+          else
+            emoji=':x:'
+            headline='Daily security scan failed'
+            summary='npm audit did not complete successfully'
+          fi
+
+          payload=$(node -e "
+            const text = \`${emoji} *${headline}*\\nRepo: ${repo}\\n${summary}\\n<${runUrl}|View workflow run>\`;
+            process.stdout.write(JSON.stringify({ text }));
+          ")
+
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "$payload" \
+            "$SLACK_WEBHOOK_URL"
+
+      - name: Fail on moderate or higher vulnerabilities
+        if: steps.audit.outputs.status == 'vulnerabilities'
+        run: exit 1
