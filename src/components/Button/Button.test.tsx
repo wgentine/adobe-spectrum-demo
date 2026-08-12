@@ -22,6 +22,30 @@ describe('Button', () => {
     );
   });
 
+  it.each([
+    ['sm', styles.sm],
+    ['md', styles.md],
+    ['lg', styles.lg],
+  ] as const)('applies the %s size class', (size, className) => {
+    render(
+      <Button variant="primary" size={size}>
+        {size}
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: size })).toHaveClass(
+      styles.button,
+      className,
+    );
+  });
+
+  it('defaults to md size', () => {
+    render(<Button variant="primary">Default</Button>);
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass(
+      styles.button,
+      styles.md,
+    );
+  });
+
   it('can be disabled', () => {
     render(
       <Button variant="primary" disabled>

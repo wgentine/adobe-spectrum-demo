@@ -9,8 +9,12 @@ export function DashboardHeader() {
         <h1 className={styles.title}>Creative Cloud dashboard</h1>
       </div>
       <div className={styles.actions}>
-        <Button variant="secondary">Export</Button>
-        <Button variant="primary">Create</Button>
+        <Button variant="secondary" size="sm">
+          Export
+        </Button>
+        <Button variant="primary" size="lg">
+          Create
+        </Button>
       </div>
     </header>
   );
