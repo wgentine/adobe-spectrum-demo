@@ -30,7 +30,7 @@
 .primary {
   background-color: var(--spectrum-blue-900);
   border-color: var(--spectrum-blue-900);
-  color: #fff;
+  color: var(--spectrum-static-white);
 }
 
 .primary:hover:not(:disabled) {
@@ -62,7 +62,7 @@
 .negative {
   background-color: var(--spectrum-red-900);
   border-color: var(--spectrum-red-900);
-  color: #fff;
+  color: var(--spectrum-static-white);
 }
 
 .negative:hover:not(:disabled) {
