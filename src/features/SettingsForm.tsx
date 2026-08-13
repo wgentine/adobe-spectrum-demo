@@ -36,7 +36,7 @@ export function SettingsForm() {
         </label>
 
         <div className={styles.actions}>
-          <Button variant="secondary" onClick={handleCancel}>
+          <Button variant="secondary" size="sm" onClick={handleCancel}>
             Cancel
           </Button>
           <Button variant="primary" onClick={handleSave}>
